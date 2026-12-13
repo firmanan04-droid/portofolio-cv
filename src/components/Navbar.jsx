@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
-import { FileText, Menu, Radio, X } from 'lucide-react';
+import { Menu, Radio, X } from 'lucide-react';
 import { cvData } from '../data/cvData';
-import PhotoLightbox from './PhotoLightbox';
 
 const navItems = [
   { id: 'profil', label: 'Profil' },
@@ -18,7 +17,6 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState('profil');
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [cvOpen, setCvOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -73,16 +71,6 @@ export default function Navbar() {
 
         <button
           type="button"
-          onClick={() => setCvOpen(true)}
-          className="nav-cta nav-cta-desktop"
-          data-cursor="CV"
-        >
-          <FileText size={15} />
-          <span>Lihat CV</span>
-        </button>
-
-        <button
-          type="button"
           className="mobile-menu-btn"
           aria-label={mobileOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
           aria-expanded={mobileOpen}
@@ -104,33 +92,7 @@ export default function Navbar() {
               {item.label}
             </a>
           ))}
-          <button
-            type="button"
-            className="nav-cta"
-            style={{ justifyContent: 'center', marginTop: 6 }}
-            onClick={() => {
-              setMobileOpen(false);
-              setCvOpen(true);
-            }}
-          >
-            <FileText size={15} />
-            <span>Lihat CV</span>
-          </button>
         </div>
-      ) : null}
-
-      {cvOpen ? (
-        <PhotoLightbox
-          photos={[
-            {
-              src: cvData.profile.cvImageUrl,
-              caption: `CV — ${cvData.profile.name}`,
-              downloadUrl: cvData.profile.cvImageUrl,
-            },
-          ]}
-          initialIndex={0}
-          onClose={() => setCvOpen(false)}
-        />
       ) : null}
     </header>
   );

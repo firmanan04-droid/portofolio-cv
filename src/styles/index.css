@@ -567,8 +567,7 @@ button {
 }
 
 @media (max-width: 960px) {
-  .nav-links,
-  .nav-cta-desktop {
+  .nav-links {
     display: none;
   }
   .mobile-menu-btn {
@@ -1189,13 +1188,9 @@ button {
   display: flex;
   align-items: center;
   gap: 14px;
+  padding-right: 14px;
   width: max-content;
   will-change: transform;
-  animation: signalMarqueeScroll 28s linear infinite;
-}
-
-.signal-marquee-wrap:hover .signal-marquee-track {
-  animation-play-state: paused;
 }
 
 .signal-marquee-item {
@@ -1208,15 +1203,7 @@ button {
   font-weight: 600;
   color: var(--text-primary);
   white-space: nowrap;
-}
-
-@keyframes signalMarqueeScroll {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
+  flex-shrink: 0;
 }
 
 .photo-cutout-fade {
