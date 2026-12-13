@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Download, Menu, Radio, X } from 'lucide-react';
+import { FileText, Menu, Radio, X } from 'lucide-react';
 import { cvData } from '../data/cvData';
+import PhotoLightbox from './PhotoLightbox';
 
 const navItems = [
   { id: 'profil', label: 'Profil' },
@@ -17,6 +18,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState('profil');
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [cvOpen, setCvOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -69,16 +71,15 @@ export default function Navbar() {
           ))}
         </div>
 
-        <a
-          href={cvData.profile.cvPdfUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+        <button
+          type="button"
+          onClick={() => setCvOpen(true)}
           className="nav-cta nav-cta-desktop"
-          data-cursor="UNDUH"
+          data-cursor="CV"
         >
-          <Download size={15} />
-          <span>Unduh CV</span>
-        </a>
+          <FileText size={15} />
+          <span>Lihat CV</span>
+        </button>
 
         <button
           type="button"
@@ -103,18 +104,33 @@ export default function Navbar() {
               {item.label}
             </a>
           ))}
-          <a
-            href={cvData.profile.cvPdfUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
             className="nav-cta"
             style={{ justifyContent: 'center', marginTop: 6 }}
-            onClick={() => setMobileOpen(false)}
+            onClick={() => {
+              setMobileOpen(false);
+              setCvOpen(true);
+            }}
           >
-            <Download size={15} />
-            <span>Unduh CV (PDF)</span>
-          </a>
+            <FileText size={15} />
+            <span>Lihat CV</span>
+          </button>
         </div>
+      ) : null}
+
+      {cvOpen ? (
+        <PhotoLightbox
+          photos={[
+            {
+              src: cvData.profile.cvImageUrl,
+              caption: `CV — ${cvData.profile.name}`,
+              downloadUrl: cvData.profile.cvImageUrl,
+            },
+          ]}
+          initialIndex={0}
+          onClose={() => setCvOpen(false)}
+        />
       ) : null}
     </header>
   );

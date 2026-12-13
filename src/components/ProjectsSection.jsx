@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import anime from 'animejs';
 import { ExternalLink, FolderGit2, ImagePlus, Layers, X, ZoomIn } from 'lucide-react';
 import { cvData } from '../data/cvData';
@@ -21,6 +22,15 @@ export default function ProjectsSection() {
       easing: 'easeOutExpo',
     });
   }, [selectedProject]);
+
+  useEffect(() => {
+    if (!selectedProject || lightboxOpen) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedProject(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedProject, lightboxOpen]);
 
   return (
     <section id="proyek" className="section" ref={projRef}>
@@ -95,14 +105,15 @@ export default function ProjectsSection() {
         </div>
       </div>
 
-      {selectedProject ? (
-        <div
-          className="modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="project-modal-title"
-          onClick={() => setSelectedProject(null)}
-        >
+      {selectedProject
+        ? createPortal(
+            <div
+              className="modal-backdrop"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-modal-title"
+              onClick={() => setSelectedProject(null)}
+            >
           <div
             ref={modalRef}
             className="modal-content glass-panel"
@@ -229,8 +240,10 @@ export default function ProjectsSection() {
               </div>
             </div>
           </div>
-        </div>
-      ) : null}
+        </div>,
+            document.body
+          )
+        : null}
       {lightboxOpen && selectedProject?.evidenceImage ? (
         <PhotoLightbox
           photos={[

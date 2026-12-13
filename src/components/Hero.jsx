@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import anime from 'animejs';
 import {
   ArrowDownRight,
-  Download,
+  FileText,
   GraduationCap,
   MapPin,
   Send,
 } from 'lucide-react';
 import { cvData } from '../data/cvData';
+import PhotoLightbox from './PhotoLightbox';
 
 function PhotoVisual({ imgFailed, setImgFailed, initials, name }) {
   if (imgFailed) {
@@ -75,6 +76,7 @@ export default function Hero() {
   const mediaRef = useRef(null);
   const isDissolvingRef = useRef(false);
   const [imgFailed, setImgFailed] = useState(false);
+  const [cvOpen, setCvOpen] = useState(false);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -207,15 +209,14 @@ export default function Hero() {
               <Send size={16} />
               <span>Hubungi Saya</span>
             </a>
-            <a
-              href={profile.cvPdfUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={() => setCvOpen(true)}
               className="btn btn-amber"
             >
-              <Download size={16} />
-              <span>CV PDF</span>
-            </a>
+              <FileText size={16} />
+              <span>Lihat CV</span>
+            </button>
           </div>
 
           <div className="hero-meta-strip hero-animate">
@@ -253,6 +254,20 @@ export default function Hero() {
           </div>
         </div>
       </div>
+
+      {cvOpen ? (
+        <PhotoLightbox
+          photos={[
+            {
+              src: profile.cvImageUrl,
+              caption: `CV — ${profile.name}`,
+              downloadUrl: profile.cvImageUrl,
+            },
+          ]}
+          initialIndex={0}
+          onClose={() => setCvOpen(false)}
+        />
+      ) : null}
     </section>
   );
 }

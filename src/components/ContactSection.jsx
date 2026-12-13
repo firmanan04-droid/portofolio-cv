@@ -13,6 +13,48 @@ import {
 import { cvData } from '../data/cvData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
+async function copyTextToClipboard(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Lanjut ke fallback textarea untuk Android/iOS tertentu
+    }
+  }
+
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.top = '0';
+  textarea.style.left = '-9999px';
+  textarea.style.fontSize = '16px';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+
+  const selection = document.getSelection();
+  const prevRange = selection && selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
+
+  textarea.focus();
+  textarea.select();
+  textarea.setSelectionRange(0, text.length);
+
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch {
+    ok = false;
+  }
+
+  document.body.removeChild(textarea);
+  if (prevRange && selection) {
+    selection.removeAllRanges();
+    selection.addRange(prevRange);
+  }
+  return ok;
+}
+
 export default function ContactSection({ onNotify }) {
   const contactRef = useScrollReveal('.reveal-item', 90);
   const { contact } = cvData;
@@ -26,12 +68,12 @@ export default function ContactSection({ onNotify }) {
   });
 
   const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(contact.email);
+    const ok = await copyTextToClipboard(contact.email);
+    if (ok) {
       setCopied(true);
       onNotify?.('Alamat email berhasil disalin ke papan klip.');
       setTimeout(() => setCopied(false), 2200);
-    } catch {
+    } else {
       onNotify?.(`Silakan salin email secara manual: ${contact.email}`);
     }
   };
@@ -66,16 +108,16 @@ export default function ContactSection({ onNotify }) {
         <div className="contact-grid">
           {/* Daftar Kontak Aman (tanpa nomor telepon/WhatsApp pribadi) */}
           <div className="contact-info-list">
-            <div className="contact-item glass-card reveal-item" data-cursor="SALIN">
-              <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+            <div className="contact-item contact-item-email glass-card reveal-item" data-cursor="SALIN">
+              <div style={{ display: 'flex', alignItems: 'center', gap: 14, minWidth: 0 }}>
                 <div className="icon-box">
                   <Mail size={20} />
                 </div>
-                <div>
+                <div style={{ minWidth: 0 }}>
                   <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Email</div>
                   <a
                     href={`mailto:${contact.email}`}
-                    style={{ fontWeight: 600, color: 'var(--text-primary)' }}
+                    className="contact-email-link"
                   >
                     {contact.email}
                   </a>
@@ -83,8 +125,7 @@ export default function ContactSection({ onNotify }) {
               </div>
               <button
                 type="button"
-                className="btn btn-glass"
-                style={{ padding: '8px 14px', fontSize: '0.82rem' }}
+                className="btn btn-glass contact-copy-btn"
                 onClick={handleCopyEmail}
                 aria-label="Salin alamat email"
               >
@@ -105,7 +146,7 @@ export default function ContactSection({ onNotify }) {
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+            <div className="contact-social-grid">
               <a
                 href={contact.githubUrl}
                 target="_blank"

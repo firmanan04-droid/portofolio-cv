@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import anime from 'animejs';
-import { Award, CheckCircle2, ExternalLink, FileText, X } from 'lucide-react';
+import { Award, CheckCircle2, Download, FileText, X, ZoomIn } from 'lucide-react';
 import { cvData } from '../data/cvData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import PhotoLightbox from './PhotoLightbox';
 
 export default function CertificatesSection() {
   const certRef = useScrollReveal('.reveal-item', 90);
   const [selectedCert, setSelectedCert] = useState(null);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const modalRef = useRef(null);
 
   useEffect(() => {
@@ -19,6 +22,15 @@ export default function CertificatesSection() {
       easing: 'easeOutExpo',
     });
   }, [selectedCert]);
+
+  useEffect(() => {
+    if (!selectedCert || lightboxOpen) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedCert(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedCert, lightboxOpen]);
 
   return (
     <section id="sertifikat" className="section" ref={certRef}>
@@ -87,21 +99,23 @@ export default function CertificatesSection() {
                   type="button"
                   className="btn btn-glass"
                   style={{ flex: 1 }}
-                  onClick={() => setSelectedCert(cert)}
+                  onClick={() => {
+                    setLightboxOpen(false);
+                    setSelectedCert(cert);
+                  }}
                   data-cursor="PRATINJAU"
                 >
                   <FileText size={16} />
-                  <span>Pratinjau Sertifikat</span>
+                  <span>Lihat Sertifikat</span>
                 </button>
                 <a
-                  href={cert.pdfUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={cert.imageUrl}
+                  download
                   className="btn btn-amber"
-                  data-cursor="PDF"
+                  data-cursor="UNDUH"
                 >
-                  <ExternalLink size={16} />
-                  <span>PDF</span>
+                  <Download size={16} />
+                  <span>Gambar</span>
                 </a>
               </div>
             </article>
@@ -109,90 +123,107 @@ export default function CertificatesSection() {
         </div>
       </div>
 
-      {selectedCert ? (
-        <div
-          className="modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="cert-modal-title"
-          onClick={() => setSelectedCert(null)}
-        >
-          <div
-            ref={modalRef}
-            className="modal-content glass-panel"
-            onClick={(e) => e.stopPropagation()}
-          >
+      {selectedCert
+        ? createPortal(
             <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'flex-start',
-                gap: 14,
-                marginBottom: 16,
-              }}
+              className="modal-backdrop"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="cert-modal-title"
+              onClick={() => setSelectedCert(null)}
             >
-              <div>
-                <span className="chip chip-cyan" style={{ marginBottom: 8, display: 'inline-block' }}>
-                  {selectedCert.issuer}
-                </span>
-                <h3 id="cert-modal-title" style={{ fontSize: '1.35rem' }}>
-                  {selectedCert.title}
-                </h3>
-                <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginTop: 4 }}>
-                  Instruktur: {selectedCert.instructor} · Tanggal: {selectedCert.date}
-                </p>
+              <div
+                ref={modalRef}
+                className="modal-content glass-panel"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'flex-start',
+                    gap: 14,
+                    marginBottom: 16,
+                  }}
+                >
+                  <div>
+                    <span className="chip chip-cyan" style={{ marginBottom: 8, display: 'inline-block' }}>
+                      {selectedCert.issuer}
+                    </span>
+                    <h3 id="cert-modal-title" style={{ fontSize: '1.35rem' }}>
+                      {selectedCert.title}
+                    </h3>
+                    <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginTop: 4 }}>
+                      Instruktur: {selectedCert.instructor} · Tanggal: {selectedCert.date}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-glass"
+                    style={{ padding: 10 }}
+                    aria-label="Tutup pratinjau sertifikat"
+                    onClick={() => setSelectedCert(null)}
+                  >
+                    <X size={18} />
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  className="project-evidence-trigger cert-image-trigger"
+                  onClick={() => setLightboxOpen(true)}
+                  aria-label={`Perbesar sertifikat ${selectedCert.title}`}
+                  style={{ marginBottom: 16 }}
+                >
+                  <img
+                    src={selectedCert.imageUrl}
+                    alt={`Sertifikat ${selectedCert.title}`}
+                  />
+                  <span className="project-evidence-zoom glass-pill">
+                    <ZoomIn size={14} />
+                    <span>Perbesar Sertifikat</span>
+                  </span>
+                </button>
+
+                <div
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: 12,
+                  }}
+                >
+                  <span className="font-mono" style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                    ID: {selectedCert.certId}
+                  </span>
+                  <a
+                    href={selectedCert.imageUrl}
+                    download
+                    className="btn btn-primary"
+                  >
+                    <Download size={16} />
+                    <span>Simpan Gambar</span>
+                  </a>
+                </div>
               </div>
-              <button
-                type="button"
-                className="btn btn-glass"
-                style={{ padding: 10 }}
-                aria-label="Tutup pratinjau sertifikat"
-                onClick={() => setSelectedCert(null)}
-              >
-                <X size={18} />
-              </button>
-            </div>
+            </div>,
+            document.body
+          )
+        : null}
 
-            <div
-              style={{
-                borderRadius: 14,
-                overflow: 'hidden',
-                border: '1px solid var(--glass-border)',
-                background: '#120509',
-                marginBottom: 16,
-              }}
-            >
-              <iframe
-                src={selectedCert.pdfUrl}
-                title={`Sertifikat ${selectedCert.title}`}
-                style={{ width: '100%', height: 420, border: 'none', display: 'block' }}
-              />
-            </div>
-
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                gap: 12,
-              }}
-            >
-              <span className="font-mono" style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                ID: {selectedCert.certId}
-              </span>
-              <a
-                href={selectedCert.pdfUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary"
-              >
-                <ExternalLink size={16} />
-                <span>Buka File PDF Penuh</span>
-              </a>
-            </div>
-          </div>
-        </div>
+      {lightboxOpen && selectedCert?.imageUrl ? (
+        <PhotoLightbox
+          photos={[
+            {
+              src: selectedCert.imageUrl,
+              caption: selectedCert.title,
+              downloadUrl: selectedCert.imageUrl,
+            },
+          ]}
+          initialIndex={0}
+          onClose={() => setLightboxOpen(false)}
+        />
       ) : null}
     </section>
   );
