@@ -212,6 +212,14 @@ button {
   overflow: hidden;
 }
 
+.network-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 .cursor-ambient-glow {
   position: fixed;
   inset: 0;
@@ -1072,9 +1080,143 @@ button {
 
 .photo-cutout-media {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: 100%;
   will-change: transform, opacity;
+}
+
+.hero-orbit-svg {
+  position: absolute;
+  width: 92%;
+  max-width: 440px;
+  aspect-ratio: 1;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-orbit-ring {
+  transform-origin: 210px 210px;
+}
+
+.hero-orbit-ring.ring-outer {
+  animation: heroOrbitSpin 26s linear infinite;
+}
+
+.hero-orbit-ring.ring-inner {
+  animation: heroOrbitSpinReverse 19s linear infinite;
+}
+
+.hero-orbit-dot {
+  transform-origin: 210px 210px;
+  animation: heroOrbitSpin 26s linear infinite;
+}
+
+@keyframes heroOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes heroOrbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.hero-float-badge {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  pointer-events: none;
+  white-space: nowrap;
+  animation: heroBadgeFloat 4.2s ease-in-out infinite alternate;
+}
+
+.hero-float-badge.badge-tl {
+  top: 12%;
+  left: 2%;
+}
+
+.hero-float-badge.badge-tr {
+  top: 22%;
+  right: 2%;
+  animation-delay: 0.9s;
+}
+
+.hero-float-badge.badge-bl {
+  bottom: 18%;
+  left: 4%;
+  animation-delay: 1.7s;
+}
+
+@keyframes heroBadgeFloat {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-9px);
+  }
+}
+
+/* ================================
+   CONTINUOUS KINETIC SIGNAL MARQUEE
+   ================================ */
+.signal-marquee-wrap {
+  width: 100%;
+  overflow: hidden;
+  padding: 16px 0;
+  border-top: 1px solid rgba(254, 205, 211, 0.14);
+  border-bottom: 1px solid rgba(254, 205, 211, 0.14);
+  background: rgba(24, 6, 11, 0.48);
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+.signal-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: max-content;
+  will-change: transform;
+  animation: signalMarqueeScroll 28s linear infinite;
+}
+
+.signal-marquee-wrap:hover .signal-marquee-track {
+  animation-play-state: paused;
+}
+
+.signal-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+@keyframes signalMarqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
 .photo-cutout-fade {
@@ -1138,10 +1280,30 @@ button {
   .photo-cutout-fade svg {
     max-height: 400px;
   }
+  .hero-float-badge {
+    font-size: 0.72rem;
+    padding: 6px 11px;
+  }
+  .hero-float-badge.badge-tl {
+    top: 8%;
+    left: 2%;
+  }
+  .hero-float-badge.badge-tr {
+    top: 16%;
+    right: 2%;
+  }
+  .hero-float-badge.badge-bl {
+    bottom: 12%;
+    left: 2%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .photo-glow-aura {
+  .photo-glow-aura,
+  .hero-orbit-ring,
+  .hero-orbit-dot,
+  .hero-float-badge,
+  .signal-marquee-track {
     animation: none;
   }
   .photo-cutout-fade img,

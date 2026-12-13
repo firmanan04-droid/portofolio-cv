@@ -2,9 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import anime from 'animejs';
 import {
   ArrowDownRight,
+  Award,
   FileText,
   GraduationCap,
   MapPin,
+  Network,
+  Radio,
   Send,
 } from 'lucide-react';
 import { cvData } from '../data/cvData';
@@ -231,7 +234,7 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Kolom Kanan: Foto PNG Transparan Tanpa Frame + Efek Glow */}
+        {/* Kolom Kanan: Foto PNG Transparan + Orbit Radar + Badge Melayang */}
         <div className="hero-visual-stage hero-card-animate">
           <div
             ref={stageRef}
@@ -241,6 +244,50 @@ export default function Hero() {
             onClick={handlePhotoInteract}
           >
             <div ref={haloRef} className="photo-glow-aura" aria-hidden="true" />
+
+            {/* Cincin radar & sinyal orbit berputar di belakang foto */}
+            <svg
+              className="hero-orbit-svg"
+              viewBox="0 0 420 420"
+              fill="none"
+              aria-hidden="true"
+            >
+              <circle
+                className="hero-orbit-ring ring-outer"
+                cx="210"
+                cy="210"
+                r="190"
+                stroke="rgba(251, 113, 133, 0.28)"
+                strokeWidth="1.2"
+                strokeDasharray="10 14"
+              />
+              <circle
+                className="hero-orbit-ring ring-inner"
+                cx="210"
+                cy="210"
+                r="146"
+                stroke="rgba(254, 205, 211, 0.22)"
+                strokeWidth="1.2"
+                strokeDasharray="4 10"
+              />
+              <circle cx="210" cy="20" r="4" fill="#FB7185" className="hero-orbit-dot" />
+              <circle cx="356" cy="210" r="3.5" fill="#FECDD3" className="hero-orbit-dot" />
+            </svg>
+
+            {/* Badge telemetri mengambang di sekitar foto */}
+            <div className="hero-float-badge badge-tl glass-pill" aria-hidden="true">
+              <Award size={14} color="#FB7185" />
+              <span>4× Cisco CCNA</span>
+            </div>
+            <div className="hero-float-badge badge-tr glass-pill" aria-hidden="true">
+              <Network size={14} color="#FB7185" />
+              <span>FTTH &amp; Fiber</span>
+            </div>
+            <div className="hero-float-badge badge-bl glass-pill" aria-hidden="true">
+              <Radio size={14} color="#FB7185" />
+              <span>ISP Field Tech</span>
+            </div>
+
             <div ref={mediaRef} className="photo-cutout-media">
               <div className="photo-cutout-fade">
                 <PhotoVisual

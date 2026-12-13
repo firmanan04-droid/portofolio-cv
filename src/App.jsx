@@ -6,6 +6,7 @@ import ParallaxBackdrop from './components/ParallaxBackdrop';
 import Navbar from './components/Navbar';
 import WelcomeSection from './components/WelcomeSection';
 import Hero from './components/Hero';
+import SignalMarquee from './components/SignalMarquee';
 import AboutEducation from './components/AboutEducation';
 import SkillsSection from './components/SkillsSection';
 import ExperienceSection from './components/ExperienceSection';
@@ -47,6 +48,7 @@ export default function App() {
         <main>
           <WelcomeSection />
           <Hero />
+          <SignalMarquee />
           <AboutEducation />
           <SkillsSection />
           <ExperienceSection />
