@@ -93,14 +93,12 @@ export default function ParallaxBackdrop() {
     };
   }, []);
 
-  // Canvas partikel jaringan hidup & paket data bergerak
+  // Canvas partikel jaringan hidup & paket data bergerak (terlihat jelas di iPhone, Android & Desktop)
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) return undefined;
-
     const ctx = canvas.getContext('2d');
     if (!ctx) return undefined;
 
@@ -109,9 +107,15 @@ export default function ParallaxBackdrop() {
     let animFrame = null;
 
     const resize = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      const nextW = window.innerWidth;
+      const nextH = window.innerHeight;
+      // Abaikan resize mikro akibat address bar iOS agar node tidak reset
+      if (Math.abs(nextW - width) < 4 && Math.abs(nextH - height) < 90 && canvas.width > 0) {
+        return;
+      }
+      width = nextW;
+      height = nextH;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
@@ -119,32 +123,38 @@ export default function ParallaxBackdrop() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    resize();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const isMobile = width < 768;
-    const nodeCount = isMobile ? 22 : 38;
-    const maxDist = isMobile ? 125 : 165;
+    const nodeCount = isMobile ? 32 : 44;
+    const maxDist = isMobile ? 160 : 185;
+    const speedFactor = reducedMotion ? 0.25 : 1;
 
     const nodes = Array.from({ length: nodeCount }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.45,
-      vy: (Math.random() - 0.5) * 0.45,
-      r: 1.4 + Math.random() * 1.8,
+      vx: (Math.random() - 0.5) * 0.58 * speedFactor,
+      vy: (Math.random() - 0.5) * 0.58 * speedFactor,
+      r: (isMobile ? 2.0 : 1.7) + Math.random() * 2.0,
       pulseOffset: Math.random() * Math.PI * 2,
     }));
 
-    const packets = Array.from({ length: isMobile ? 5 : 9 }, (_, i) => ({
+    const packets = Array.from({ length: isMobile ? 9 : 12 }, (_, i) => ({
       from: i % nodeCount,
       to: (i * 3 + 5) % nodeCount,
       t: Math.random(),
-      speed: 0.008 + Math.random() * 0.008,
+      speed: (0.01 + Math.random() * 0.01) * speedFactor,
     }));
 
     let tick = 0;
 
     const draw = () => {
-      tick += 0.02;
+      tick += 0.03 * speedFactor;
       ctx.clearRect(0, 0, width, height);
 
       for (let i = 0; i < nodes.length; i += 1) {
@@ -168,9 +178,9 @@ export default function ParallaxBackdrop() {
           const dist = Math.hypot(dx, dy);
 
           if (dist < maxDist) {
-            const alpha = (1 - dist / maxDist) * 0.22;
+            const alpha = (1 - dist / maxDist) * (isMobile ? 0.42 : 0.32);
             ctx.strokeStyle = `rgba(251, 113, 133, ${alpha.toFixed(3)})`;
-            ctx.lineWidth = 1;
+            ctx.lineWidth = isMobile ? 1.25 : 1.1;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
@@ -186,13 +196,12 @@ export default function ParallaxBackdrop() {
         if (pkt.t >= 1) {
           pkt.t = 0;
           pkt.from = pkt.to;
-          // Cari node terdekat sebagai tujuan berikutnya
           let bestIdx = (pkt.from + 1) % nodes.length;
           let bestDist = Infinity;
           for (let k = 0; k < nodes.length; k += 1) {
             if (k === pkt.from) continue;
             const d = Math.hypot(nodes[k].x - nodes[pkt.from].x, nodes[k].y - nodes[pkt.from].y);
-            if (d < bestDist && d > 25) {
+            if (d < bestDist && d > 24) {
               bestDist = d;
               bestIdx = k;
             }
@@ -203,18 +212,18 @@ export default function ParallaxBackdrop() {
         const a = nodes[pkt.from];
         const b = nodes[pkt.to];
         const dist = Math.hypot(a.x - b.x, a.y - b.y);
-        if (dist < maxDist * 1.45) {
+        if (dist < maxDist * 1.5) {
           const px = a.x + (b.x - a.x) * pkt.t;
           const py = a.y + (b.y - a.y) * pkt.t;
 
-          ctx.fillStyle = 'rgba(254, 205, 211, 0.9)';
+          ctx.fillStyle = 'rgba(251, 113, 133, 0.34)';
           ctx.beginPath();
-          ctx.arc(px, py, 2.3, 0, Math.PI * 2);
+          ctx.arc(px, py, isMobile ? 8 : 7, 0, Math.PI * 2);
           ctx.fill();
 
-          ctx.fillStyle = 'rgba(251, 113, 133, 0.25)';
+          ctx.fillStyle = 'rgba(255, 241, 242, 0.95)';
           ctx.beginPath();
-          ctx.arc(px, py, 6, 0, Math.PI * 2);
+          ctx.arc(px, py, isMobile ? 2.8 : 2.5, 0, Math.PI * 2);
           ctx.fill();
         }
       }
@@ -222,7 +231,7 @@ export default function ParallaxBackdrop() {
       // Titik node berdenyut lembut
       for (let i = 0; i < nodes.length; i += 1) {
         const n = nodes[i];
-        const glow = 0.35 + 0.35 * Math.sin(tick + n.pulseOffset);
+        const glow = (isMobile ? 0.52 : 0.42) + 0.38 * Math.sin(tick + n.pulseOffset);
         ctx.fillStyle = `rgba(254, 205, 211, ${glow.toFixed(2)})`;
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
@@ -275,6 +284,7 @@ export default function ParallaxBackdrop() {
         <svg
           className="abstract-blob-svg"
           viewBox="0 0 1440 900"
+          preserveAspectRatio="none"
           fill="none"
           data-parallax-depth="0.2"
           data-scroll-depth="0.06"
@@ -307,6 +317,7 @@ export default function ParallaxBackdrop() {
         <svg
           className="fiber-svg"
           viewBox="0 0 1440 900"
+          preserveAspectRatio="none"
           fill="none"
           data-parallax-depth="-0.15"
           data-scroll-depth="0.05"
