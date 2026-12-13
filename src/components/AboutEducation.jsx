@@ -103,7 +103,8 @@ export default function AboutEducation() {
                 flexDirection: 'column',
                 justifyContent: 'center',
                 alignItems: 'center',
-                minWidth: 210,
+                width: '100%',
+                minWidth: 0,
                 textAlign: 'center',
               }}
             >
