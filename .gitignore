@@ -1,0 +1,23 @@
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Build output
+dist
+dist-ssr
+*.local
+
+# Environment & Editor
+.env
+.env.*
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+
+# File sumber tugas & sertifikat mentah di root (jaga privasi saat push ke repo publik)
+/Tugas_Kuliah_CV_Webbase.pdf
+/*vitomaman613-gmail-com*.pdf
+/CV_Moh_Maulana_Firmansyah.pdf
