@@ -4,6 +4,7 @@ import {
   Copy,
   ExternalLink,
   Github,
+  Instagram,
   Linkedin,
   Mail,
   MapPin,
@@ -188,6 +189,27 @@ export default function ContactSection({ onNotify }) {
                 </div>
                 <ExternalLink size={15} color="#E7CDD2" />
               </a>
+
+              {contact.instagramUrl ? (
+                <a
+                  href={contact.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-item glass-card reveal-item"
+                  data-cursor="INSTAGRAM"
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <Instagram size={19} color="#FB7185" />
+                    <div>
+                      <div style={{ fontWeight: 600, fontSize: '0.92rem' }}>Instagram</div>
+                      <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                        @maulnafrmnsyh
+                      </div>
+                    </div>
+                  </div>
+                  <ExternalLink size={15} color="#E7CDD2" />
+                </a>
+              ) : null}
             </div>
           </div>
 

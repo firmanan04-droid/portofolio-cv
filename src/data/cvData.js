@@ -438,6 +438,7 @@ export const cvData = {
     githubUrl: 'https://github.com/firmanan04-droid',
     linkedinUrl:
       'https://www.linkedin.com/in/moh-maulana-firmansyah-0687042b8?utm_source=share_via&utm_content=profile&utm_medium=member_ios',
+    instagramUrl: 'https://www.instagram.com/maulnafrmnsyh?fqnt=aDF2ZTJnOTVnMnl0&utm_source=qr',
     githubPlaceholder: false,
     linkedinPlaceholder: false,
   },
