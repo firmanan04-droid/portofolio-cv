@@ -7,7 +7,7 @@ const highlightIcons = [Cpu, Compass, ShieldCheck];
 export default function AboutEducation() {
   const aboutRef = useScrollReveal('.reveal-item', 90);
   const eduRef = useScrollReveal('.reveal-item', 90);
-  const { about, education } = cvData;
+  const { about } = cvData;
 
   return (
     <>
@@ -64,60 +64,64 @@ export default function AboutEducation() {
             <h2 className="section-title">Fondasi Akademik Telekomunikasi</h2>
           </div>
 
-          <div className="edu-card glass-panel reveal-item">
-            <div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 12 }}>
-                <span className="chip chip-cyan">{education.period}</span>
-                <span className="chip chip-amber">{education.status}</span>
-              </div>
-              <h3 style={{ fontSize: '1.45rem', marginBottom: 4 }}>{education.institution}</h3>
-              <p style={{ color: 'var(--cyan)', fontWeight: 600, marginBottom: 12 }}>
-                {education.degree}
-              </p>
-              <p style={{ color: 'var(--text-secondary)', maxWidth: 680 }}>
-                {education.description}
-              </p>
+          <div className="timeline">
+            {cvData.education.map((edu) => (
+              <div className="edu-card glass-panel reveal-item" key={edu.institution}>
+                <div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 12 }}>
+                    <span className="chip chip-cyan">{edu.period}</span>
+                    <span className="chip chip-amber">{edu.status}</span>
+                  </div>
+                  <h3 style={{ fontSize: '1.45rem', marginBottom: 4 }}>{edu.institution}</h3>
+                  <p style={{ color: 'var(--cyan)', fontWeight: 600, marginBottom: 12 }}>
+                    {edu.degree}
+                  </p>
+                  <p style={{ color: 'var(--text-secondary)', maxWidth: 680 }}>
+                    {edu.description}
+                  </p>
 
-              <div style={{ marginTop: 20 }}>
+                  <div style={{ marginTop: 20 }}>
+                    <div
+                      className="font-mono"
+                      style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: 8 }}
+                    >
+                      {edu.courseworkLabel || 'MATA KULIAH RELEVAN:'}
+                    </div>
+                    <div className="chip-list" style={{ marginTop: 0 }}>
+                      {edu.coursework.map((course) => (
+                        <span className="chip" key={course}>
+                          {course}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
                 <div
-                  className="font-mono"
-                  style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: 8 }}
+                  className="glass-card"
+                  style={{
+                    padding: 20,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    width: '100%',
+                    minWidth: 0,
+                    textAlign: 'center',
+                  }}
                 >
-                  MATA KULIAH RELEVAN:
+                  <div className="icon-box" style={{ width: 52, height: 52, marginBottom: 12 }}>
+                    <BookOpen size={24} />
+                  </div>
+                  <div className="font-display" style={{ fontSize: '1.1rem', fontWeight: 700 }}>
+                    {edu.levelBadge || 'Program Vokasi D4'}
+                  </div>
+                  <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: 4 }}>
+                    {edu.location}
+                  </div>
                 </div>
-                <div className="chip-list" style={{ marginTop: 0 }}>
-                  {education.coursework.map((course) => (
-                    <span className="chip" key={course}>
-                      {course}
-                    </span>
-                  ))}
-                </div>
               </div>
-            </div>
-
-            <div
-              className="glass-card"
-              style={{
-                padding: 20,
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'center',
-                alignItems: 'center',
-                width: '100%',
-                minWidth: 0,
-                textAlign: 'center',
-              }}
-            >
-              <div className="icon-box" style={{ width: 52, height: 52, marginBottom: 12 }}>
-                <BookOpen size={24} />
-              </div>
-              <div className="font-display" style={{ fontSize: '1.1rem', fontWeight: 700 }}>
-                Program Vokasi D4
-              </div>
-              <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: 4 }}>
-                {education.location}
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>

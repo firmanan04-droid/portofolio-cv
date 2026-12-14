@@ -42,25 +42,41 @@ export const cvData = {
     ],
   },
 
-  education: {
-    institution: 'Politeknik Negeri Semarang (Semarang State Polytechnic)',
-    degree: 'Sarjana Terapan (D4) Teknik Telekomunikasi',
-    period: '2023 – Sekarang (Estimasi Lulus 2027)',
-    location: 'Semarang, Jawa Tengah',
-    status: 'Mahasiswa Aktif Semester 7',
-    description:
-      'Menempuh pendidikan vokasi terapan yang memadukan teori sistem telekomunikasi dengan praktik langsung laboratorium jaringan, komunikasi serat optik, pemrograman, dan sistem digital.',
-    coursework: [
-      'Jaringan Komputer',
-      'Komunikasi Data',
-      'Sistem Telekomunikasi',
-      'Pengolahan Sinyal Digital',
-      'Algoritma & Pemrograman',
-      'Pemrograman Web',
-      'Basis Data',
-      'Manajemen Jaringan Telekomunikasi'
-    ],
-  },
+  education: [
+    {
+      institution: 'Politeknik Negeri Semarang (Semarang State Polytechnic)',
+      degree: 'Sarjana Terapan (D4) Teknik Telekomunikasi',
+      period: '2023 – Sekarang (Estimasi Lulus 2027)',
+      location: 'Semarang, Jawa Tengah',
+      status: 'Mahasiswa Aktif Semester 7',
+      levelBadge: 'Program Vokasi D4',
+      courseworkLabel: 'MATA KULIAH RELEVAN:',
+      description:
+        'Menempuh pendidikan vokasi terapan yang memadukan teori sistem telekomunikasi dengan praktik langsung laboratorium jaringan, komunikasi serat optik, pemrograman, dan sistem digital.',
+      coursework: [
+        'Jaringan Komputer',
+        'Komunikasi Data',
+        'Sistem Telekomunikasi',
+        'Pengolahan Sinyal Digital',
+        'Algoritma & Pemrograman',
+        'Pemrograman Web',
+        'Basis Data',
+        'Manajemen Jaringan Telekomunikasi',
+      ],
+    },
+    {
+      institution: 'SMA Negeri 1 Bojong',
+      degree: 'Jurusan Matematika dan Ilmu Pengetahuan Alam (MIPA)',
+      period: 'Sekolah Menengah Atas',
+      location: 'Bojong',
+      status: 'Alumni Jurusan MIPA',
+      levelBadge: 'SMA · Jurusan MIPA',
+      courseworkLabel: 'BIDANG PEMINATAN:',
+      description:
+        'Menempuh pendidikan menengah atas pada peminatan Matematika dan Ilmu Pengetahuan Alam (MIPA) sebagai fondasi logika analitis, fisika, dan sains sebelum melanjutkan studi di bidang Teknik Telekomunikasi.',
+      coursework: ['Matematika', 'Fisika', 'Kimia', 'Biologi'],
+    },
+  ],
 
   skillCategories: [
     { id: 'semua', label: 'Semua Keahlian' },
