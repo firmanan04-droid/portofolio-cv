@@ -591,7 +591,7 @@ button {
   width: 100%;
   height: 100vh;
   height: 100svh;
-  z-index: 250;
+  z-index: 9995;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -672,6 +672,34 @@ button {
   width: 100%;
   height: 100%;
   pointer-events: none;
+}
+
+.welcome-bg-marquee {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10%;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.22;
+}
+
+.welcome-bg-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  padding-right: 44px;
+  width: max-content;
+  will-change: transform;
+}
+
+.welcome-bg-marquee-word {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4.5vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(254, 205, 211, 0.55);
+  white-space: nowrap;
 }
 
 .welcome-signal-ring {
@@ -900,11 +928,8 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .welcome-bg-grid,
-  .welcome-bg-orb,
-  .welcome-radio-icon,
-  .welcome-popup-accent {
-    animation: none;
+  .welcome-bg-grid {
+    animation-duration: 24s;
   }
 }
 

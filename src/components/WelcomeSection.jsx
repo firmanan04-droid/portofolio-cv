@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import anime from 'animejs';
 import { ArrowRight, Cpu, Network, Radio, X } from 'lucide-react';
 import { cvData } from '../data/cvData';
 
-const DISPLAY_DURATION_MS = 4400;
+const DISPLAY_DURATION_MS = 4600;
 const FADE_DURATION_MS = 620;
 
 const TITLE_WORDS = ['Selamat', 'Datang', 'di', 'Ruang', 'Digital'];
@@ -14,10 +15,19 @@ const WELCOME_CHIPS = [
   { label: 'Cisco CCNA Certified', Icon: Cpu },
 ];
 
+const WELCOME_BG_WORDS = [
+  'TELEKOMUNIKASI',
+  'FIBER OPTIK',
+  'CISCO CCNA',
+  'NETWORK ENGINEER',
+  'POLINES SEMARANG',
+];
+
 export default function WelcomeSection() {
   const [visible, setVisible] = useState(true);
   const [closing, setClosing] = useState(false);
   const backdropRef = useRef(null);
+  const marqueeRef = useRef(null);
   const closingRef = useRef(false);
 
   const triggerClose = () => {
@@ -25,8 +35,7 @@ export default function WelcomeSection() {
     closingRef.current = true;
     setClosing(true);
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reducedMotion && backdropRef.current) {
+    if (backdropRef.current) {
       const stage = backdropRef.current.querySelector('.welcome-stage');
       if (stage) {
         anime({
@@ -52,113 +61,131 @@ export default function WelcomeSection() {
   };
 
   useEffect(() => {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const root = backdropRef.current;
+    if (!root) return undefined;
 
-    if (!reducedMotion && root) {
-      const tl = anime.timeline({ easing: 'easeOutExpo' });
-      tl.add({
-        targets: root,
-        opacity: [0, 1],
-        duration: 420,
-        easing: 'easeOutQuad',
-      })
-        .add(
-          {
-            targets: root.querySelectorAll('.welcome-anim-badge'),
-            scale: [0.75, 1],
-            translateY: [18, 0],
-            opacity: [0, 1],
-            duration: 560,
-          },
-          '-=220'
-        )
-        .add(
-          {
-            targets: root.querySelectorAll('.welcome-word'),
-            translateY: [32, 0],
-            scale: [0.92, 1],
-            opacity: [0, 1],
-            duration: 680,
-            delay: anime.stagger(80),
-          },
-          '-=380'
-        )
-        .add(
-          {
-            targets: root.querySelectorAll('.welcome-name-reveal'),
-            translateY: [26, 0],
-            opacity: [0, 1],
-            duration: 720,
-          },
-          '-=420'
-        )
-        .add(
-          {
-            targets: root.querySelectorAll('.welcome-chip-item'),
-            scale: [0.82, 1],
-            translateY: [18, 0],
-            opacity: [0, 1],
-            duration: 560,
-            delay: anime.stagger(90),
-          },
-          '-=420'
-        )
-        .add(
-          {
-            targets: root.querySelectorAll('.welcome-anim-tail'),
-            translateY: [18, 0],
-            opacity: [0, 1],
-            duration: 580,
-            delay: anime.stagger(90),
-          },
-          '-=360'
-        );
+    const tl = anime.timeline({ easing: 'easeOutExpo' });
+    tl.add({
+      targets: root,
+      opacity: [0, 1],
+      duration: 420,
+      easing: 'easeOutQuad',
+    })
+      .add(
+        {
+          targets: root.querySelectorAll('.welcome-anim-badge'),
+          scale: [0.75, 1],
+          translateY: [18, 0],
+          opacity: [0, 1],
+          duration: 560,
+        },
+        '-=220'
+      )
+      .add(
+        {
+          targets: root.querySelectorAll('.welcome-word'),
+          translateY: [32, 0],
+          scale: [0.92, 1],
+          opacity: [0, 1],
+          duration: 680,
+          delay: anime.stagger(80),
+        },
+        '-=380'
+      )
+      .add(
+        {
+          targets: root.querySelectorAll('.welcome-name-reveal'),
+          translateY: [26, 0],
+          opacity: [0, 1],
+          duration: 720,
+        },
+        '-=420'
+      )
+      .add(
+        {
+          targets: root.querySelectorAll('.welcome-chip-item'),
+          scale: [0.82, 1],
+          translateY: [18, 0],
+          opacity: [0, 1],
+          duration: 560,
+          delay: anime.stagger(90),
+        },
+        '-=420'
+      )
+      .add(
+        {
+          targets: root.querySelectorAll('.welcome-anim-tail'),
+          translateY: [18, 0],
+          opacity: [0, 1],
+          duration: 580,
+          delay: anime.stagger(90),
+        },
+        '-=360'
+      );
 
-      anime({
-        targets: root.querySelectorAll('.welcome-fiber-path'),
-        strokeDashoffset: [anime.setDashoffset, 0],
-        opacity: [0.15, 0.75, 0.2],
-        duration: 3600,
-        delay: anime.stagger(350),
-        easing: 'easeInOutSine',
-        loop: true,
-        direction: 'alternate',
-      });
+    const fiberAnim = anime({
+      targets: root.querySelectorAll('.welcome-fiber-path'),
+      strokeDashoffset: [anime.setDashoffset, 0],
+      opacity: [0.18, 0.78, 0.22],
+      duration: 3400,
+      delay: anime.stagger(320),
+      easing: 'easeInOutSine',
+      loop: true,
+      direction: 'alternate',
+    });
 
-      anime({
-        targets: root.querySelectorAll('.welcome-signal-ring'),
-        scale: [0.5, 2.2],
-        opacity: [0.55, 0],
-        duration: 2800,
-        delay: anime.stagger(750),
-        easing: 'easeOutQuad',
-        loop: true,
-      });
+    const ringAnim = anime({
+      targets: root.querySelectorAll('.welcome-signal-ring'),
+      scale: [0.5, 2.2],
+      opacity: [0.6, 0],
+      duration: 2700,
+      delay: anime.stagger(700),
+      easing: 'easeOutQuad',
+      loop: true,
+    });
 
-      anime({
-        targets: root.querySelectorAll('.welcome-float-dot'),
-        translateY: [-14, 14],
-        translateX: [-8, 8],
-        opacity: [0.35, 0.95],
-        duration: 2400,
-        delay: anime.stagger(240),
-        direction: 'alternate',
-        easing: 'easeInOutSine',
-        loop: true,
-      });
+    const dotAnim = anime({
+      targets: root.querySelectorAll('.welcome-float-dot'),
+      translateY: [-14, 14],
+      translateX: [-8, 8],
+      opacity: [0.4, 0.95],
+      duration: 2200,
+      delay: anime.stagger(220),
+      direction: 'alternate',
+      easing: 'easeInOutSine',
+      loop: true,
+    });
 
-      anime({
-        targets: root.querySelectorAll('.welcome-glass-shard'),
-        rotate: [-12, 14],
-        translateY: [-16, 16],
-        duration: 3400,
-        delay: anime.stagger(400),
-        direction: 'alternate',
-        easing: 'easeInOutSine',
-        loop: true,
-      });
-    }
+    const shardAnim = anime({
+      targets: root.querySelectorAll('.welcome-glass-shard'),
+      rotate: [-12, 14],
+      translateY: [-16, 16],
+      duration: 3200,
+      delay: anime.stagger(380),
+      direction: 'alternate',
+      easing: 'easeInOutSine',
+      loop: true,
+    });
+
+    // Teks latar berjalan halus (pakai requestAnimationFrame agar selalu jalan di iPhone & Android)
+    let offset = 0;
+    let lastTime = performance.now();
+    let rafId = null;
+
+    const animateMarquee = (now) => {
+      const track = marqueeRef.current;
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+      if (track) {
+        const half = track.scrollWidth / 2;
+        if (half > 0) {
+          offset = (offset + 52 * dt) % half;
+          track.style.transform = `translate3d(-${offset.toFixed(2)}px, 0, 0)`;
+        }
+      }
+      rafId = window.requestAnimationFrame(animateMarquee);
+    };
+    rafId = window.requestAnimationFrame(animateMarquee);
 
     const startCloseTimer = setTimeout(() => {
       triggerClose();
@@ -166,12 +193,20 @@ export default function WelcomeSection() {
 
     return () => {
       clearTimeout(startCloseTimer);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      tl.pause();
+      fiberAnim.pause();
+      ringAnim.pause();
+      dotAnim.pause();
+      shardAnim.pause();
     };
   }, []);
 
   if (!visible) return null;
 
-  return (
+  const repeatedWords = [...WELCOME_BG_WORDS, ...WELCOME_BG_WORDS];
+
+  return createPortal(
     <div
       ref={backdropRef}
       className={`welcome-popup-backdrop ${closing ? 'is-closing' : ''}`}
@@ -183,6 +218,17 @@ export default function WelcomeSection() {
       <div className="welcome-bg-grid" aria-hidden="true" />
       <div className="welcome-bg-orb orb-a" aria-hidden="true" />
       <div className="welcome-bg-orb orb-b" aria-hidden="true" />
+
+      {/* Pita teks kinetik latar belakang saat Welcome */}
+      <div className="welcome-bg-marquee" aria-hidden="true">
+        <div ref={marqueeRef} className="welcome-bg-marquee-track">
+          {repeatedWords.map((word, idx) => (
+            <span key={`${word}-${idx}`} className="welcome-bg-marquee-word">
+              {word}
+            </span>
+          ))}
+        </div>
+      </div>
 
       <svg
         className="welcome-fiber-svg"
@@ -296,6 +342,7 @@ export default function WelcomeSection() {
           <ArrowRight size={16} />
         </button>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
