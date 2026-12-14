@@ -247,9 +247,9 @@ export const cvData = {
       tags: ['Kepemimpinan', 'Koordinasi Tim', 'Live Broadcast', 'Video Editing'],
       // Galeri 5 foto kegiatan organisasi (PolinesTV).
       photoGallery: [
-        { src: '/praktikum/organisasi/wispus 1.jpeg', caption: 'Wisuda Pusat Politeknik Negeri Semarang 2023' },
+        { src: '/praktikum/organisasi/wispus 1.jpeg', caption: 'Wisuda Pusat Politeknik Negeri Semarang 2024' },
         { src: '/praktikum/organisasi/wispus 2.jpeg', caption: 'Bertugas sebagai kameramen pada Upacara Wisuda Pusat Polines' },
-        { src: '/praktikum/organisasi/wipus 3.jpg', caption: 'Wisuda Pusat Politeknik Negeri Semarang 2024' },
+        { src: '/praktikum/organisasi/wipus 3.jpg', caption: 'Wisuda Pusat Politeknik Negeri Semarang 2025' },
         { src: '/praktikum/organisasi/iiiex1.jpg', caption: 'Indonesia International Invention Expo (IIIEX) 2025' },
         { src: '/praktikum/organisasi/profilpolines2.jpg', caption: 'Produksi konten media & profil PolinesTV' },
       ],
